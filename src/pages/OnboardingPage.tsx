@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
-import { ChevronRight, Check } from 'lucide-react';
+import { ChevronRight, Check, BoltIcon } from 'lucide-react';
 
 const steps = [
   'Welcome',
@@ -93,28 +93,31 @@ export default function OnboardingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-neutral-50 px-6 py-8">
+    <div className="min-h-screen bg-gradient-to-b from-neutral-900 via-slate-900 to-emerald-950 px-4 sm:px-6 py-8">
       <div className="max-w-md mx-auto">
         <div className="mb-8">
           <div className="flex justify-between mb-2">
             {steps.map((step, index) => (
               <div
                 key={step}
-                className={`h-1 flex-1 mx-1 rounded-full transition-colors ${
-                  index <= currentStep ? 'bg-primary-600' : 'bg-neutral-200'
+                className={`h-1.5 flex-1 mx-0.5 rounded-full transition-colors ${
+                  index <= currentStep ? 'bg-gradient-to-r from-emerald-500 to-teal-500' : 'bg-white/20'
                 }`}
               />
             ))}
           </div>
-          <p className="text-small text-neutral-500 text-center">
+          <p className="text-sm text-neutral-400 text-center">
             Step {currentStep + 1} of {steps.length}
           </p>
         </div>
 
         {currentStep === 0 && (
           <div className="text-center">
-            <h1 className="text-hero font-bold text-neutral-900 mb-4">Welcome to FitSimple</h1>
-            <p className="text-body-large text-neutral-700 mb-8">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-2xl mb-6 shadow-lg shadow-emerald-500/20">
+              <BoltIcon className="w-8 h-8 text-white" />
+            </div>
+            <h1 className="text-3xl font-bold bg-gradient-to-r from-white to-neutral-300 bg-clip-text text-transparent mb-4">Welcome to FitSimple</h1>
+            <p className="text-lg text-neutral-400 mb-8">
               Let's create your personalized plan in less than 2 minutes
             </p>
             <input
@@ -122,9 +125,12 @@ export default function OnboardingPage() {
               value={formData.fullName}
               onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
               placeholder="Your full name"
-              className="w-full h-14 px-4 border border-neutral-200 rounded-md mb-6"
+              className="w-full h-14 px-4 bg-white/5 border border-white/20 rounded-xl text-white placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all mb-6"
             />
-            <button onClick={nextStep} className="w-full h-14 bg-primary-600 text-white font-semibold rounded-md flex items-center justify-center gap-2">
+            <button 
+              onClick={nextStep} 
+              className="w-full h-14 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-500/20"
+            >
               Get Started <ChevronRight className="w-5 h-5" />
             </button>
           </div>
@@ -132,8 +138,8 @@ export default function OnboardingPage() {
 
         {currentStep === 1 && (
           <div>
-            <h2 className="text-title font-bold text-neutral-900 mb-4">Choose Your Goal</h2>
-            <p className="text-body text-neutral-700 mb-6">Select your target physique</p>
+            <h2 className="text-2xl font-bold text-white mb-4">Choose Your Goal</h2>
+            <p className="text-lg text-neutral-400 mb-6">Select your target physique</p>
             <div className="space-y-4 mb-8">
               {[
                 { value: 'warrior', label: 'Warrior', desc: 'Lean & defined (6-8% BF)' },
@@ -143,60 +149,103 @@ export default function OnboardingPage() {
                 <button
                   key={goal.value}
                   onClick={() => setFormData({ ...formData, physiqueGoal: goal.value })}
-                  className={`w-full p-6 rounded-lg border-2 text-left transition-all ${
+                  className={`w-full p-6 rounded-xl border text-left transition-all ${
                     formData.physiqueGoal === goal.value
-                      ? 'border-primary-600 bg-primary-50'
-                      : 'border-neutral-200 bg-white hover:border-neutral-300'
+                      ? 'border-emerald-500 bg-emerald-500/10 shadow-md shadow-emerald-500/20'
+                      : 'border-white/20 bg-white/10 hover:border-white/30'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="font-semibold text-neutral-900 mb-1">{goal.label}</h3>
-                      <p className="text-small text-neutral-600">{goal.desc}</p>
+                      <h3 className="font-semibold text-white mb-1">{goal.label}</h3>
+                      <p className="text-sm text-neutral-400">{goal.desc}</p>
                     </div>
                     {formData.physiqueGoal === goal.value && (
-                      <Check className="w-6 h-6 text-primary-600" />
+                      <Check className="w-6 h-6 text-emerald-400" />
                     )}
                   </div>
                 </button>
               ))}
             </div>
             <div className="flex gap-4">
-              <button onClick={prevStep} className="flex-1 h-14 border-2 border-neutral-200 rounded-md font-semibold">Back</button>
-              <button onClick={nextStep} className="flex-1 h-14 bg-primary-600 text-white font-semibold rounded-md" disabled={!formData.physiqueGoal}>Next</button>
+              <button 
+                onClick={prevStep} 
+                className="flex-1 h-14 border-2 border-white/20 text-white font-semibold rounded-xl hover:bg-white/10 transition-colors"
+              >
+                Back
+              </button>
+              <button 
+                onClick={nextStep} 
+                className="flex-1 h-14 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold rounded-xl transition-all shadow-lg shadow-emerald-500/20" 
+                disabled={!formData.physiqueGoal}
+              >
+                Next
+              </button>
             </div>
           </div>
         )}
 
         {currentStep === 2 && (
           <div>
-            <h2 className="text-title font-bold text-neutral-900 mb-4">Body Metrics</h2>
-            <div className="space-y-4 mb-8">
-              <div className="grid grid-cols-2 gap-4">
+            <h2 className="text-2xl font-bold text-white mb-4">Body Metrics</h2>
+            <div className="space-y-5 mb-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-small font-semibold text-neutral-700 mb-2">Current Weight (kg)</label>
-                  <input type="number" value={formData.currentWeight} onChange={(e) => setFormData({ ...formData, currentWeight: e.target.value })} className="w-full h-14 px-4 border border-neutral-200 rounded-md" />
+                  <label className="block text-sm font-semibold text-neutral-300 mb-2">Current Weight (kg)</label>
+                  <input 
+                    type="number" 
+                    value={formData.currentWeight} 
+                    onChange={(e) => setFormData({ ...formData, currentWeight: e.target.value })} 
+                    className="w-full h-14 px-4 bg-white/5 border border-white/20 rounded-xl text-white placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all" 
+                    placeholder="e.g. 75"
+                  />
                 </div>
                 <div>
-                  <label className="block text-small font-semibold text-neutral-700 mb-2">Goal Weight (kg)</label>
-                  <input type="number" value={formData.goalWeight} onChange={(e) => setFormData({ ...formData, goalWeight: e.target.value })} className="w-full h-14 px-4 border border-neutral-200 rounded-md" />
+                  <label className="block text-sm font-semibold text-neutral-300 mb-2">Goal Weight (kg)</label>
+                  <input 
+                    type="number" 
+                    value={formData.goalWeight} 
+                    onChange={(e) => setFormData({ ...formData, goalWeight: e.target.value })} 
+                    className="w-full h-14 px-4 bg-white/5 border border-white/20 rounded-xl text-white placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all" 
+                    placeholder="e.g. 70"
+                  />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-small font-semibold text-neutral-700 mb-2">Height (cm)</label>
-                  <input type="number" value={formData.heightCm} onChange={(e) => setFormData({ ...formData, heightCm: e.target.value })} className="w-full h-14 px-4 border border-neutral-200 rounded-md" />
+                  <label className="block text-sm font-semibold text-neutral-300 mb-2">Height (cm)</label>
+                  <input 
+                    type="number" 
+                    value={formData.heightCm} 
+                    onChange={(e) => setFormData({ ...formData, heightCm: e.target.value })} 
+                    className="w-full h-14 px-4 bg-white/5 border border-white/20 rounded-xl text-white placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all" 
+                    placeholder="e.g. 180"
+                  />
                 </div>
                 <div>
-                  <label className="block text-small font-semibold text-neutral-700 mb-2">Age</label>
-                  <input type="number" value={formData.age} onChange={(e) => setFormData({ ...formData, age: e.target.value })} className="w-full h-14 px-4 border border-neutral-200 rounded-md" />
+                  <label className="block text-sm font-semibold text-neutral-300 mb-2">Age</label>
+                  <input 
+                    type="number" 
+                    value={formData.age} 
+                    onChange={(e) => setFormData({ ...formData, age: e.target.value })} 
+                    className="w-full h-14 px-4 bg-white/5 border border-white/20 rounded-xl text-white placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all" 
+                    placeholder="e.g. 28"
+                  />
                 </div>
               </div>
               <div>
-                <label className="block text-small font-semibold text-neutral-700 mb-2">Gender</label>
+                <label className="block text-sm font-semibold text-neutral-300 mb-2">Gender</label>
                 <div className="flex gap-4">
                   {['male', 'female'].map((g) => (
-                    <button key={g} onClick={() => setFormData({ ...formData, gender: g })} className={`flex-1 h-14 rounded-md font-semibold ${formData.gender === g ? 'bg-primary-600 text-white' : 'bg-neutral-100 text-neutral-700'}`}>
+                    <button 
+                      key={g} 
+                      onClick={() => setFormData({ ...formData, gender: g })}
+                      className={`flex-1 h-14 rounded-xl font-semibold transition-all ${
+                        formData.gender === g 
+                          ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-500/20' 
+                          : 'bg-white/10 text-neutral-300 border border-white/20 hover:bg-white/20'
+                      }`}
+                    >
                       {g.charAt(0).toUpperCase() + g.slice(1)}
                     </button>
                   ))}
@@ -204,16 +253,26 @@ export default function OnboardingPage() {
               </div>
             </div>
             <div className="flex gap-4">
-              <button onClick={prevStep} className="flex-1 h-14 border-2 border-neutral-200 rounded-md font-semibold">Back</button>
-              <button onClick={nextStep} className="flex-1 h-14 bg-primary-600 text-white font-semibold rounded-md">Next</button>
+              <button 
+                onClick={prevStep} 
+                className="flex-1 h-14 border-2 border-white/20 text-white font-semibold rounded-xl hover:bg-white/10 transition-colors"
+              >
+                Back
+              </button>
+              <button 
+                onClick={nextStep} 
+                className="flex-1 h-14 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold rounded-xl transition-all shadow-lg shadow-emerald-500/20"
+              >
+                Next
+              </button>
             </div>
           </div>
         )}
 
         {currentStep === 3 && (
           <div>
-            <h2 className="text-title font-bold text-neutral-900 mb-4">Activity Level</h2>
-            <p className="text-body text-neutral-700 mb-6">How many days per week will you train?</p>
+            <h2 className="text-2xl font-bold text-white mb-4">Activity Level</h2>
+            <p className="text-lg text-neutral-400 mb-6">How many days per week will you train?</p>
             <div className="space-y-4 mb-8">
               {[
                 { value: '2', label: '2 days/week', desc: 'Maintenance protocol' },
@@ -226,66 +285,102 @@ export default function OnboardingPage() {
                     formData.activityLevel === option.value ? 'border-primary-600 bg-primary-50' : 'border-neutral-200 bg-white'
                   }`}
                 >
-                  <h3 className="font-semibold text-neutral-900 mb-1">{option.label}</h3>
-                  <p className="text-small text-neutral-600">{option.desc}</p>
+                  <h3 className="font-semibold text-white mb-1">{option.label}</h3>
+                  <p className="text-sm text-neutral-400">{option.desc}</p>
                 </button>
               ))}
             </div>
             <div className="flex gap-4">
-              <button onClick={prevStep} className="flex-1 h-14 border-2 border-neutral-200 rounded-md font-semibold">Back</button>
-              <button onClick={nextStep} className="flex-1 h-14 bg-primary-600 text-white font-semibold rounded-md">Next</button>
+              <button 
+                onClick={prevStep} 
+                className="flex-1 h-14 border-2 border-white/20 text-white font-semibold rounded-xl hover:bg-white/10 transition-colors"
+              >
+                Back
+              </button>
+              <button 
+                onClick={nextStep} 
+                className="flex-1 h-14 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold rounded-xl transition-all shadow-lg shadow-emerald-500/20"
+              >
+                Next
+              </button>
             </div>
           </div>
         )}
 
         {currentStep === 4 && (
           <div>
-            <h2 className="text-title font-bold text-neutral-900 mb-4">Fasting Schedule</h2>
-            <p className="text-body text-neutral-700 mb-6">Set your eating window (typically 14-18 hour fast)</p>
-            <div className="space-y-4 mb-8">
+            <h2 className="text-2xl font-bold text-white mb-4">Fasting Schedule</h2>
+            <p className="text-lg text-neutral-400 mb-6">Set your eating window (typically 14-18 hour fast)</p>
+            <div className="space-y-5 mb-8">
               <div>
-                <label className="block text-small font-semibold text-neutral-700 mb-2">First Meal Time</label>
-                <input type="time" value={formData.fastEndTime} onChange={(e) => setFormData({ ...formData, fastEndTime: e.target.value })} className="w-full h-14 px-4 border border-neutral-200 rounded-md" />
+                <label className="block text-sm font-semibold text-neutral-300 mb-2">First Meal Time</label>
+                <input 
+                  type="time" 
+                  value={formData.fastEndTime} 
+                  onChange={(e) => setFormData({ ...formData, fastEndTime: e.target.value })} 
+                  className="w-full h-14 px-4 bg-white/5 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all" 
+                />
               </div>
               <div>
-                <label className="block text-small font-semibold text-neutral-700 mb-2">Last Meal Time</label>
-                <input type="time" value={formData.fastStartTime} onChange={(e) => setFormData({ ...formData, fastStartTime: e.target.value })} className="w-full h-14 px-4 border border-neutral-200 rounded-md" />
+                <label className="block text-sm font-semibold text-neutral-300 mb-2">Last Meal Time</label>
+                <input 
+                  type="time" 
+                  value={formData.fastStartTime} 
+                  onChange={(e) => setFormData({ ...formData, fastStartTime: e.target.value })} 
+                  className="w-full h-14 px-4 bg-white/5 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all" 
+                />
               </div>
             </div>
             <div className="flex gap-4">
-              <button onClick={prevStep} className="flex-1 h-14 border-2 border-neutral-200 rounded-md font-semibold">Back</button>
-              <button onClick={nextStep} className="flex-1 h-14 bg-primary-600 text-white font-semibold rounded-md">Next</button>
+              <button 
+                onClick={prevStep} 
+                className="flex-1 h-14 border-2 border-white/20 text-white font-semibold rounded-xl hover:bg-white/10 transition-colors"
+              >
+                Back
+              </button>
+              <button 
+                onClick={nextStep} 
+                className="flex-1 h-14 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold rounded-xl transition-all shadow-lg shadow-emerald-500/20"
+              >
+                Next
+              </button>
             </div>
           </div>
         )}
 
         {currentStep === 5 && (
           <div className="text-center">
-            <div className="w-20 h-20 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Check className="w-10 h-10 text-primary-600" />
+            <div className="w-20 h-20 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-emerald-500/20">
+              <Check className="w-10 h-10 text-white" />
             </div>
-            <h2 className="text-title font-bold text-neutral-900 mb-4">Your Plan is Ready</h2>
-            <div className="bg-white rounded-lg p-6 mb-8">
+            <h2 className="text-2xl font-bold text-white mb-4">Your Plan is Ready</h2>
+            <p className="text-lg text-neutral-400 mb-8">Based on your inputs, here's your personalized Kinobody plan</p>
+            <div className="bg-white/10 rounded-2xl p-6 mb-8 border border-white/20">
               <div className="space-y-4 text-left">
-                <div className="flex justify-between">
-                  <span className="text-neutral-700">Daily Calories</span>
-                  <span className="font-semibold text-neutral-900">{calculateCalories()} kcal</span>
+                <div className="flex justify-between border-b border-white/10 pb-2">
+                  <span className="text-neutral-400">Daily Calories</span>
+                  <span className="font-semibold text-white">{calculateCalories()} kcal</span>
+                </div>
+                <div className="flex justify-between border-b border-white/10 pb-2">
+                  <span className="text-neutral-400">Daily Protein</span>
+                  <span className="font-semibold text-white">{calculateProtein()}g</span>
+                </div>
+                <div className="flex justify-between border-b border-white/10 pb-2">
+                  <span className="text-neutral-400">Workouts</span>
+                  <span className="font-semibold text-white">{formData.activityLevel}x per week</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-neutral-700">Daily Protein</span>
-                  <span className="font-semibold text-neutral-900">{calculateProtein()}g</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-neutral-700">Workouts</span>
-                  <span className="font-semibold text-neutral-900">{formData.activityLevel}x per week</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-neutral-700">Fasting Window</span>
-                  <span className="font-semibold text-neutral-900">{formData.fastEndTime} - {formData.fastStartTime}</span>
+                  <span className="text-neutral-400">Fasting Window</span>
+                  <span className="font-semibold text-white">{formData.fastEndTime} - {formData.fastStartTime}</span>
                 </div>
               </div>
             </div>
-            <button onClick={handleComplete} className="w-full h-14 bg-primary-600 text-white font-semibold rounded-md">Start My Journey</button>
+            <button 
+              onClick={handleComplete} 
+              className="w-full h-14 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold rounded-xl transition-all shadow-lg shadow-emerald-500/20"
+            >
+              Start My Journey
+            </button>
           </div>
         )}
       </div>

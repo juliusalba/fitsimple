@@ -1,0 +1,97 @@
+:root {
+  /* Color Tokens */
+  --color-primary-50: #F0FDF4;
+  --color-primary-100: #DCFCE7;
+  --color-primary-500: #22C55E;
+  --color-primary-600: #16A34A;
+  --color-primary-700: #15803D;
+  --color-primary-900: #14532D;
+  
+  --color-secondary-50: #EFF6FF;
+  --color-secondary-500: #3B82F6;
+  --color-secondary-600: #2563EB;
+  
+  --color-neutral-50: #FAFAFA;
+  --color-neutral-100: #F5F5F5;
+  --color-neutral-200: #E5E5E5;
+  --color-neutral-300: #D4D4D4;
+  --color-neutral-500: #A3A3A3;
+  --color-neutral-700: #404040;
+  --color-neutral-900: #171717;
+  
+  --color-success: #16A34A;
+  --color-error: #DC2626;
+  --color-warning: #EA580C;
+  --color-info: #2563EB;
+
+  /* Spacing Tokens */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+  --spacing-xl: 48px;
+  --spacing-2xl: 64px;
+  --spacing-3xl: 96px;
+
+  /* Border Radius Tokens */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Font Size Tokens */
+  --font-size-hero: 40px;
+  --font-size-title: 32px;
+  --font-size-subtitle: 24px;
+  --font-size-body-large: 18px;
+  --font-size-body: 16px;
+  --font-size-small: 14px;
+  --font-size-caption: 12px;
+
+  /* Font Weight Tokens */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Line Height Tokens */
+  --line-height-tight: 1.1;
+  --line-height-snug: 1.2;
+  --line-height-normal: 1.3;
+  --line-height-relaxed: 1.5;
+  --line-height-loose: 1.6;
+
+  /* Component Tokens */
+  --component-button-height: 56px;
+  --component-button-padding-x: 24px;
+  --component-button-padding-y: 16px;
+  --component-button-radius: var(--radius-md);
+  --component-button-font-size: var(--font-size-body);
+  --component-button-font-weight: var(--font-weight-semibold);
+
+  --component-input-height: 56px;
+  --component-input-padding-x: 16px;
+  --component-input-radius: var(--radius-md);
+  --component-input-font-size: var(--font-size-body);
+  --component-input-border-width: 1px;
+
+  --component-card-padding-mobile: var(--spacing-lg);
+  --component-card-padding-desktop: var(--spacing-xl);
+  --component-card-radius: var(--radius-lg);
+  --component-card-border-width: 1px;
+
+  --component-navigation-height: 72px;
+  --component-navigation-icon-size: 24px;
+  --component-navigation-font-size: var(--font-size-caption);
+  --component-navigation-font-weight: var(--font-weight-medium);
+
+  /* Animation Tokens */
+  --animation-duration-fast: 200ms;
+  --animation-duration-standard: 250ms;
+  --animation-duration-slow: 300ms;
+  --animation-duration-luxury: 400ms;
+
+  --animation-easing-default: ease-out;
+  --animation-easing-smooth: ease-in-out;
+}

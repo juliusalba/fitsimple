@@ -1,14 +1,15 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
-import LandingPage from './pages/LandingPage';
+import LandingPage from './pages/OptimizedLandingPage';
 import LoginPage from './pages/LoginPage';
-import OnboardingPage from './pages/OnboardingPage';
+import OnboardingPage from './pages/EnhancedOnboardingPage';
 import DashboardPage from './pages/DashboardPage';
 import WorkoutPage from './pages/WorkoutPage';
 import NutritionPage from './pages/NutritionPage';
 import ProgressPage from './pages/ProgressPage';
 import CommunityPage from './pages/CommunityPage';
-import BottomNav from './components/BottomNav';
+import MobileNav from './components/MobileNav';
+import StickyNav from './components/StickyNav';
 import './App.css';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -47,9 +48,9 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
 function AppLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-neutral-50 pb-[72px]">
+    <div className="min-h-screen bg-gradient-to-b from-neutral-900 to-slate-900 pb-16 sm:pb-0">
       {children}
-      <BottomNav />
+      <MobileNav />
     </div>
   );
 }
@@ -58,68 +59,70 @@ function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route
-            path="/onboarding"
-            element={
-              <ProtectedRoute>
-                <OnboardingPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/dashboard"
-            element={
-              <ProtectedRoute>
-                <AppLayout>
-                  <DashboardPage />
-                </AppLayout>
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/workout"
-            element={
-              <ProtectedRoute>
-                <AppLayout>
-                  <WorkoutPage />
-                </AppLayout>
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/nutrition"
-            element={
-              <ProtectedRoute>
-                <AppLayout>
-                  <NutritionPage />
-                </AppLayout>
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/progress"
-            element={
-              <ProtectedRoute>
-                <AppLayout>
-                  <ProgressPage />
-                </AppLayout>
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/community"
-            element={
-              <ProtectedRoute>
-                <AppLayout>
-                  <CommunityPage />
-                </AppLayout>
-              </ProtectedRoute>
-            }
-          />
-        </Routes>
+        <div className="relative">
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route
+              path="/onboarding"
+              element={
+                <ProtectedRoute>
+                  <OnboardingPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard"
+              element={
+                <ProtectedRoute>
+                  <AppLayout>
+                    <DashboardPage />
+                  </AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/workout"
+              element={
+                <ProtectedRoute>
+                  <AppLayout>
+                    <WorkoutPage />
+                  </AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/nutrition"
+              element={
+                <ProtectedRoute>
+                  <AppLayout>
+                    <NutritionPage />
+                  </AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/progress"
+              element={
+                <ProtectedRoute>
+                  <AppLayout>
+                    <ProgressPage />
+                  </AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/community"
+              element={
+                <ProtectedRoute>
+                  <AppLayout>
+                    <CommunityPage />
+                  </AppLayout>
+                </ProtectedRoute>
+              }
+            />
+          </Routes>
+        </div>
       </BrowserRouter>
     </AuthProvider>
   );

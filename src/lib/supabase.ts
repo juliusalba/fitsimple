@@ -1,6 +1,15 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = 'https://myucxncdvjmhyhbxcoxg.supabase.co';
-const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im15dWN4bmNkdmptaHloYnhjb3hnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE2Njg5NjQsImV4cCI6MjA3NzI0NDk2NH0.GGTSjBWQ2whk2zks3dQp0afNV3139n56n8sIWBKVeUw';
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
+
+// Basic runtime guard to help diagnose misconfiguration without exposing secrets
+if (!supabaseUrl || !supabaseAnonKey) {
+  // Do not print actual values; just alert missing config
+  // eslint-disable-next-line no-console
+  console.error(
+    'Supabase configuration missing: ensure VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are set in .env.local.'
+  );
+}
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);

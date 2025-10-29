@@ -5,15 +5,32 @@ import type { User } from '@supabase/supabase-js';
 
 interface UserProfile {
   id: string;
-  goal: string | null;
+  user_id: string;
+  full_name: string | null;
+  email: string | null;
+  phone: string | null;
+  avatar_url: string | null;
   current_weight: number | null;
-  target_weight: number | null;
-  height: number | null;
+  goal_weight: number | null;
+  height_cm: number | null;
+  age: number | null;
+  gender: string | null;
   activity_level: string | null;
-  fasting_start_time: string | null;
-  fasting_end_time: string | null;
-  workout_program_id: string | null;
+  physique_goal: string | null;
+  workout_frequency: number | null;
+  fast_start_time: string | null;
+  fast_end_time: string | null;
+  eating_window_hours: number | null;
+  daily_calorie_target: number | null;
+  daily_protein_target: number | null;
+  daily_step_goal: number | null;
+  subscription_status: string | null;
+  subscription_plan: string | null;
+  subscription_started_at: string | null;
+  subscription_expires_at: string | null;
   onboarding_completed: boolean;
+  created_at: string | null;
+  updated_at: string | null;
 }
 
 interface AuthContextType {
@@ -35,7 +52,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const loadUserProfile = async (userId: string) => {
     try {
-      console.log('Loading profile for user:', userId);
+      console.log('📋 AuthContext: Loading profile for user:', userId);
       const { data: profile, error } = await supabase
         .from('user_profiles')
         .select('*')
@@ -43,16 +60,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         .single();
       
       if (error) {
-        console.error('Profile query error:', error);
+        console.error('❌ AuthContext: Profile query error:', error);
+        console.log('🔍 AuthContext: Setting userProfile to null due to error');
         setUserProfile(null);
         return null;
       }
       
-      console.log('Profile loaded successfully:', profile);
+      console.log('✅ AuthContext: Profile loaded successfully:', profile);
       setUserProfile(profile);
       return profile;
     } catch (error) {
-      console.error('Error loading user profile:', error);
+      console.error('💥 AuthContext: Error loading user profile:', error);
+      console.log('🔍 AuthContext: Setting userProfile to null due to exception');
       setUserProfile(null);
       return null;
     }
@@ -82,14 +101,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (event, session) => {
+        setLoading(true);
+        console.log('🔄 AuthContext: Auth state changed:', event, session?.user?.email || 'no user');
         const currentUser = session?.user || null;
         setUser(currentUser);
         
         if (currentUser) {
+          console.log('👤 AuthContext: User found, loading profile...');
           await loadUserProfile(currentUser.id);
         } else {
+          console.log('👻 AuthContext: No user, clearing profile');
           setUserProfile(null);
         }
+        console.log('✅ AuthContext: Auth state change handling complete');
+        setLoading(false);
       }
     );
 
@@ -97,17 +122,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   async function signIn(email: string, password: string) {
-    console.log('Attempting sign in for:', email);
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-    if (error) {
-      console.error('Sign in error:', error);
-      throw error;
+    console.log('🔐 AuthContext: Attempting sign in for:', email);
+    
+    try {
+      console.log('🌐 AuthContext: Calling supabase.auth.signInWithPassword...');
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+      
+      if (error) {
+        console.error('❌ AuthContext: Sign in error:', error);
+        throw error;
+      }
+      
+      console.log('✅ AuthContext: Sign in successful for:', data.user?.email);
+      console.log('👤 AuthContext: User data:', data.user);
+      console.log('🎫 AuthContext: Session data:', data.session);
+      
+      return data;
+    } catch (err) {
+      console.error('💥 AuthContext: Unexpected error during sign in:', err);
+      throw err;
     }
-    console.log('Sign in successful:', data.user.email);
-    return data;
   }
 
   async function signUp(email: string, password: string) {

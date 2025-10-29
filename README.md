@@ -232,3 +232,14 @@ For technical support or business inquiries:
 ---
 
 **Built with ❤️ for busy professionals who want elite results without the complexity.**
+## Demo Account
+
+For evaluation, a Supabase-authenticated demo user is available. Use the standard login form with these credentials:
+
+- Email: `demo@fitsimple.com`
+- Password: `demo123`
+
+Notes:
+- The demo account is a regular Supabase user; there is no special client-side demo login.
+- If onboarding is required, complete it once and you will be routed to the dashboard subsequently.
+- Do not change the demo password in production deployments. For production demos, rotate the password regularly and limit access as needed.
